@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | House of AA Interior Design, Gurgaon</title>
+    <!-- Google Font for headings (thin 300 weight + italics) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR (same on every page) ===== -->
+    <header class="navbar">
+        <div class="centralbox navbar-inner">
+            <!-- business name as text.
+                 TO ADD THE LOGO: save it as images/logo.png, then put this line
+                 inside the a tag, before the first span:
+                 <img src="./images/logo.png" alt="House of AA logo" class="brand-logo" width="44" height="44">
+            -->
+            <a href="./index.html" class="nav-brand">
+                <span class="brand-small">HOUSE OF</span>
+                <span class="brand-big">AA</span>
+            </a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false">Menu</button>
+            <nav class="nav-links" id="nav-links">
+                <ul class="nav-list">
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./services.html">Services</a></li>
+                    <li><a href="./projects.html">Projects</a></li>
+                    <li><a href="./contact.html" class="active">Contact</a></li>
+                    <li><a href="tel:+91[TO REPLACE]" class="nav-cta">Call us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== PAGE TITLE ===== -->
+        <section class="page-title">
+            <div class="centralbox">
+                <p class="eyebrow"><span class="eyebrow-line"></span>Contact</p>
+                <div class="page-title-grid">
+                    <h1>Let's talk about <span class="accent">your home</span></h1>
+                    <p>Send us a few details and we'll get back to you. Prefer to talk? Call or WhatsApp us.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="centralbox contact-layout">
+
+                <!-- ===== INQUIRY FORM =====
+                    action = your Google Form "formResponse" link (see README.txt).
+                    Each name="entry.____" must match the entry number from your Google Form.
+                -->
+                <form class="contact-form" id="contact-form" action="https://docs.google.com/forms/d/e/[TO REPLACE: form id]/formResponse">
+                    <h2>Send an inquiry</h2>
+
+                    <div class="form-field">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" class="text-input" name="entry.[TO REPLACE: name entry]" required minlength="2" maxlength="60">
+                        <p class="error-message" id="name-error"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Phone * <span class="hint">(10 digits)</span></label>
+                        <input type="text" id="phone" class="text-input" name="entry.[TO REPLACE: phone entry]" required minlength="10" maxlength="10">
+                        <p class="error-message" id="phone-error"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" class="text-input" name="entry.[TO REPLACE: email entry]" required maxlength="80">
+                        <p class="error-message" id="email-error"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="city">City</label>
+                        <input type="text" id="city" class="text-input" name="entry.[TO REPLACE: city entry]" maxlength="40">
+                    </div>
+
+                    <!-- radio buttons: only one can be chosen because they share the same name -->
+                    <div class="form-field">
+                        <p class="group-label">Property type *</p>
+                        <div class="choice-group">
+                            <div class="choice">
+                                <input type="radio" id="type-apartment" class="property-choice" name="entry.[TO REPLACE: property entry]" value="Apartment" required>
+                                <label for="type-apartment">Apartment</label>
+                            </div>
+                            <div class="choice">
+                                <input type="radio" id="type-villa" class="property-choice" name="entry.[TO REPLACE: property entry]" value="Villa">
+                                <label for="type-villa">Villa</label>
+                            </div>
+                            <div class="choice">
+                                <input type="radio" id="type-office" class="property-choice" name="entry.[TO REPLACE: property entry]" value="Office">
+                                <label for="type-office">Office</label>
+                            </div>
+                        </div>
+                        <p class="error-message" id="property-error"></p>
+                    </div>
+
+                    <!-- checkboxes: more than one can be chosen -->
+                    <div class="form-field">
+                        <p class="group-label">Rooms you need help with <span class="hint">(optional)</span></p>
+                        <div class="choice-group">
+                            <div class="choice">
+                                <input type="checkbox" id="room-living" name="entry.[TO REPLACE: rooms entry]" value="Living room">
+                                <label for="room-living">Living room</label>
+                            </div>
+                            <div class="choice">
+                                <input type="checkbox" id="room-bedroom" name="entry.[TO REPLACE: rooms entry]" value="Bedroom">
+                                <label for="room-bedroom">Bedroom</label>
+                            </div>
+                            <div class="choice">
+                                <input type="checkbox" id="room-kitchen" name="entry.[TO REPLACE: rooms entry]" value="Kitchen">
+                                <label for="room-kitchen">Kitchen</label>
+                            </div>
+                            <div class="choice">
+                                <input type="checkbox" id="room-full" name="entry.[TO REPLACE: rooms entry]" value="Full home">
+                                <label for="room-full">Full home</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="message">Message <span class="hint">(optional)</span></label>
+                        <input type="text" id="message" class="text-input" name="entry.[TO REPLACE: message entry]" maxlength="300">
+                    </div>
+
+                    <!-- starts as type="button"; script.js turns it into type="submit" only when the form is correct -->
+                    <button type="button" id="send-button" class="button">Send inquiry</button>
+                    <p class="form-status" id="form-status"></p>
+                    <p class="privacy-note">We only use your details to reply to your inquiry.</p>
+                </form>
+
+                <!-- ===== CONTACT DETAILS ===== -->
+                <div class="details-card">
+                    <h2>Reach us directly</h2>
+                    <div class="detail">
+                        <h3>Phone</h3>
+                        <p><a href="tel:+91[TO REPLACE]">[TO REPLACE: phone number]</a></p>
+                    </div>
+                    <div class="detail">
+                        <h3>WhatsApp</h3>
+                        <p><a href="https://wa.me/91[TO REPLACE]">Message us on WhatsApp</a></p>
+                    </div>
+                    <div class="detail">
+                        <h3>Email</h3>
+                        <p><a href="mailto:[TO REPLACE]">[TO REPLACE: email address]</a></p>
+                    </div>
+                    <div class="detail">
+                        <h3>Studio</h3>
+                        <p>Sector 57, Gurgaon, Haryana</p>
+                        <p><a href="https://www.google.com/maps/search/House+of+AA+Sector+57+Gurgaon">Open in Google Maps &searr;</a></p>
+                    </div>
+                    <div class="detail">
+                        <h3>Hours</h3>
+                        <p>[TO REPLACE: working days and hours]</p>
+                    </div>
+                    <div class="next-steps">
+                        <h3>What happens next</h3>
+                        <ol>
+                            <li><span class="step-number-small">01</span>We read your inquiry.</li>
+                            <li><span class="step-number-small">02</span>We call you for a short discovery call.</li>
+                            <li><span class="step-number-small">03</span>We plan a site visit to your home.</li>
+                        </ol>
+                    </div>
+                    <div class="detail-buttons">
+                        <a href="tel:+91[TO REPLACE]" class="button">Call us</a>
+                        <a href="https://wa.me/91[TO REPLACE]" class="button button-light">WhatsApp us</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="footer">
+        <!-- big faint letters, only decoration -->
+        <p class="footer-mark" aria-hidden="true">AA</p>
+        <div class="centralbox">
+            <div class="footer-grid">
+                <div>
+                    <a href="./index.html" class="nav-brand">
+                        <span class="brand-small">HOUSE OF</span>
+                        <span class="brand-big">AA</span>
+                    </a>
+                    <p>A boutique interior design studio in Gurgaon.</p>
+                </div>
+                <div>
+                    <h2>Studio</h2>
+                    <ul>
+                        <li>Sector 57, Gurgaon, Haryana</li>
+                        <li><a href="https://www.google.com/maps/search/House+of+AA+Sector+57+Gurgaon">Open in Google Maps &searr;</a></li>
+                        <li>[TO REPLACE: working days and hours]</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contact</h2>
+                    <ul>
+                        <li><a href="tel:+91[TO REPLACE]">Tel: [TO REPLACE]</a></li>
+                        <li><a href="https://wa.me/91[TO REPLACE]">WhatsApp us</a></li>
+                        <li><a href="mailto:[TO REPLACE]">[TO REPLACE: email]</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Follow</h2>
+                    <ul>
+                        <li><a href="https://www.instagram.com/houseofaa.ggn/">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/house-of-aa">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; 2026 House of AA, Gurgaon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== MOBILE CALL BAR (phones only, sticky CTA) ===== -->
+    <div class="mobile-cta-bar">
+        <a href="tel:+91[TO REPLACE]" class="bar-call">Call us</a>
+        <a href="https://wa.me/91[TO REPLACE]" class="bar-whatsapp">WhatsApp</a>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

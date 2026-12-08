@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of AA | Boutique Interior Design Studio in Gurgaon</title>
+    <!-- Google Font for headings (thin 300 weight + italics) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR (same on every page) ===== -->
+    <header class="navbar">
+        <div class="centralbox navbar-inner">
+            <!-- business name as text.
+                 TO ADD THE LOGO: save it as images/logo.png, then put this line
+                 inside the a tag, before the first span:
+                 <img src="./images/logo.png" alt="House of AA logo" class="brand-logo" width="44" height="44">
+            -->
+            <a href="./index.html" class="nav-brand">
+                <span class="brand-small">HOUSE OF</span>
+                <span class="brand-big">AA</span>
+            </a>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false">Menu</button>
+            <nav class="nav-links" id="nav-links">
+                <ul class="nav-list">
+                    <li><a href="./index.html" class="active">Home</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./services.html">Services</a></li>
+                    <li><a href="./projects.html">Projects</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                    <li><a href="tel:+91[TO REPLACE]" class="nav-cta">Call us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== HERO ===== -->
+        <section class="hero">
+            <div class="centralbox">
+                <p class="eyebrow"><span class="eyebrow-line"></span>Boutique interior design studio &middot; Gurgaon</p>
+                <div class="hero-top">
+                    <!-- soft watercolour shapes, like the logo (decoration only) -->
+                    <div class="wash wash-mint"></div>
+                    <div class="wash wash-blush"></div>
+                    <!-- huge decorative words (the real page title is the h1 below) -->
+                    <p class="display-word" aria-hidden="true">House of</p>
+                    <p class="display-word display-right" aria-hidden="true"><span class="accent">AA</span></p>
+                </div>
+                <div class="hero-intro">
+                    <h1>Homes designed around <span class="accent">you</span>, one at a time</h1>
+                    <div class="hero-text">
+                        <p>Personal, detail-led interiors for new homeowners. Never mass-produced, always made for the way you live.</p>
+                        <div class="hero-buttons">
+                            <a href="./contact.html" class="button">Book a consultation</a>
+                            <a href="tel:+91[TO REPLACE]" class="arrow-link">Call us &searr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- full-width photo (outside the centralbox on purpose) -->
+            <div class="hero-photo">
+                <img src="./images/hero.webp" alt="Interior designed by House of AA [TO REPLACE: describe the room]" width="1920" height="1080">
+            </div>
+        </section>
+
+        <!-- ===== AT A GLANCE (quick reasons to trust the studio) ===== -->
+        <section class="glance">
+            <div class="centralbox facts">
+                <div class="fact">
+                    <span class="fact-big">Gurgaon</span>
+                    boutique studio
+                </div>
+                <div class="fact">
+                    <span class="fact-big">2 years</span>
+                    of designing homes
+                </div>
+                <div class="fact">
+                    <span class="fact-big">3 ways</span>
+                    to work with us
+                </div>
+                <div class="fact">
+                    <span class="fact-big">1 at a time</span>
+                    never mass-produced
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== STATEMENT ===== -->
+        <section class="section">
+            <div class="centralbox statement-grid">
+                <div class="statement-photo">
+                    <img src="./images/about.webp" alt="Detail of a home designed by House of AA [TO REPLACE: describe the photo]" width="1080" height="1350">
+                </div>
+                <div class="statement-text">
+                    <p class="eyebrow"><span class="eyebrow-line"></span>Who we are</p>
+                    <p class="statement">A home should feel like the people who live in it. <span class="fade">That is why we design every home one at a time, never from a catalogue, so your first home feels like yours from day one.</span></p>
+                    <p class="signature">Aishwarya Aeron <span class="signature-role">Founder</span></p>
+                    <a href="./about.html" class="arrow-link">About the studio &searr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES AS BIG ROWS ===== -->
+        <section class="section line-top">
+            <div class="centralbox">
+                <div class="section-head">
+                    <p class="eyebrow"><span class="eyebrow-line"></span>What we do</p>
+                    <h2>Three ways to work with us</h2>
+                </div>
+                <ul class="service-rows">
+                    <li>
+                        <a href="./services.html" class="service-row">
+                            <span class="row-number">01</span>
+                            <span class="row-title">Design</span>
+                            <span class="row-text">Design consultation. We design it, your own team builds it.</span>
+                            <span class="row-arrow">&searr;</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./services.html" class="service-row">
+                            <span class="row-number">02</span>
+                            <span class="row-title">Supervise</span>
+                            <span class="row-text">Design + supervision. We design it and oversee your contractors and vendors.</span>
+                            <span class="row-arrow">&searr;</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./services.html" class="service-row">
+                            <span class="row-number">03</span>
+                            <span class="row-title">Turnkey</span>
+                            <span class="row-text">Start to finish with our own vendors: supervision, execution, carpentry, modular work and artwork.</span>
+                            <span class="row-arrow">&searr;</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== SELECTED PROJECTS (staggered photos) ===== -->
+        <section class="section line-top">
+            <div class="centralbox">
+                <div class="section-head">
+                    <p class="eyebrow"><span class="eyebrow-line"></span>Our work</p>
+                    <h2>Selected projects</h2>
+                </div>
+                <div class="stagger">
+                    <div class="project">
+                        <img src="./images/project-1.webp" alt="Interior project by House of AA [TO REPLACE: room and area]" width="1080" height="1350">
+                        <p class="project-caption"><span class="caption-number">01</span>[TO REPLACE: room, area]</p>
+                    </div>
+                    <div class="project">
+                        <img src="./images/project-2.webp" alt="Interior project by House of AA [TO REPLACE: room and area]" width="1080" height="1350">
+                        <p class="project-caption"><span class="caption-number">02</span>[TO REPLACE: room, area]</p>
+                    </div>
+                    <div class="project">
+                        <img src="./images/project-3.webp" alt="Interior project by House of AA [TO REPLACE: room and area]" width="1080" height="1350">
+                        <p class="project-caption"><span class="caption-number">03</span>[TO REPLACE: room, area]</p>
+                    </div>
+                    <div class="project">
+                        <img src="./images/project-4.webp" alt="Interior project by House of AA [TO REPLACE: room and area]" width="1080" height="1350">
+                        <p class="project-caption"><span class="caption-number">04</span>[TO REPLACE: room, area]</p>
+                    </div>
+                </div>
+                <p class="link-row"><a href="./projects.html" class="arrow-link">All projects &searr;</a></p>
+            </div>
+        </section>
+
+        <!-- ===== HOW WE WORK ===== -->
+        <section class="section line-top">
+            <div class="centralbox">
+                <div class="section-head">
+                    <p class="eyebrow"><span class="eyebrow-line"></span>The process</p>
+                    <h2>How we work</h2>
+                </div>
+                <ol class="steps">
+                    <li class="step">
+                        <span class="step-number">01</span>
+                        <h3>Discovery call</h3>
+                        <p>We learn about your home, your lifestyle, your budget and your timeline.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">02</span>
+                        <h3>Site visit</h3>
+                        <p>We take measurements and walk through each space with you.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">03</span>
+                        <h3>Concept &amp; design</h3>
+                        <p>We plan the layouts and choose materials and colours with you.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">04</span>
+                        <h3>Execution or supervision</h3>
+                        <p>We oversee your team, or build it ourselves with our own vendors.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">05</span>
+                        <h3>Styling &amp; handover</h3>
+                        <p>Styling, artwork and finishing touches, then the keys are yours.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ===== FINAL CTA ===== -->
+        <section class="cta-band">
+            <p class="cta-title">Let's design <span class="accent">your home</span></p>
+            <p>Tell us about your new home and we'll suggest the right way to work together.</p>
+            <a href="./contact.html" class="button">Send an inquiry</a>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER (same on every page) ===== -->
+    <footer class="footer">
+        <!-- big faint letters, only decoration -->
+        <p class="footer-mark" aria-hidden="true">AA</p>
+        <div class="centralbox">
+            <div class="footer-grid">
+                <div>
+                    <a href="./index.html" class="nav-brand">
+                        <span class="brand-small">HOUSE OF</span>
+                        <span class="brand-big">AA</span>
+                    </a>
+                    <p>A boutique interior design studio in Gurgaon.</p>
+                </div>
+                <div>
+                    <h2>Studio</h2>
+                    <ul>
+                        <li>Sector 57, Gurgaon, Haryana</li>
+                        <li><a href="https://www.google.com/maps/search/House+of+AA+Sector+57+Gurgaon">Open in Google Maps &searr;</a></li>
+                        <li>[TO REPLACE: working days and hours]</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Contact</h2>
+                    <ul>
+                        <li><a href="tel:+91[TO REPLACE]">Tel: [TO REPLACE]</a></li>
+                        <li><a href="https://wa.me/91[TO REPLACE]">WhatsApp us</a></li>
+                        <li><a href="mailto:[TO REPLACE]">[TO REPLACE: email]</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Follow</h2>
+                    <ul>
+                        <li><a href="https://www.instagram.com/houseofaa.ggn/">Instagram</a></li>
+                        <li><a href="https://www.linkedin.com/company/house-of-aa">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; 2026 House of AA, Gurgaon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== MOBILE CALL BAR (phones only, sticky CTA) ===== -->
+    <div class="mobile-cta-bar">
+        <a href="tel:+91[TO REPLACE]" class="bar-call">Call us</a>
+        <a href="https://wa.me/91[TO REPLACE]" class="bar-whatsapp">WhatsApp</a>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

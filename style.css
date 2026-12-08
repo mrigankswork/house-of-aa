@@ -1,0 +1,1275 @@
+/*
+    HOUSE OF AA - style.css
+    One external stylesheet used by every page (Module 4.2).
+
+    DESIGN DIRECTION
+    Light, quiet and editorial, like a high-end architecture studio:
+    very large thin type, full-width photos, thin lines, staggered photos
+    and lots of empty space. Colours come straight from the House of AA logo.
+
+    COLOUR PALETTE (from the logo: aqua-mint watercolour, blush, black ring)
+    - Background    : soft white      #FAF8F5
+    - Text          : ink black       #1A1A1A  (also the main button)
+    - Soft text     : warm grey       #6B6660  (labels, captions)
+    - Lines         : sand            #E2DDD6
+    - Accent 1      : logo mint       #A8DDD3  (backgrounds, button hover, WhatsApp bar)
+    - Accent 1 dark : deep aqua       #2F7A70  (small text links and numbers, readable on white)
+    - Accent 1 big  : logo aqua       #3F9A8D  (large italic words only)
+    - Accent 2      : logo blush      #F3D9DC  (soft shapes) / #F8E6E9 (CTA band)
+    - Mint wash     : #EAF5F2 (footer)
+    - Error         : red             #B3261E
+
+    FONTS
+    - Display and headings: "Cormorant Garamond" (Google Font), thin weight 300
+    - Body: clean sans-serif font stack, light weight
+
+    LAYOUT
+    Mobile-first: base styles are for phones, then
+    @media (min-width: ...) adds tablet and desktop styles (Module 5.3).
+*/
+
+
+/* ========== 1. BASIC RESET AND PAGE DEFAULTS ========== */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #1A1A1A;
+    background-color: #FAF8F5;
+    /* space at the bottom so the mobile call bar does not cover the footer */
+    padding-bottom: 56px;
+}
+
+::selection {
+    background-color: #A8DDD3;
+    color: #1A1A1A;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: #1A1A1A;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+
+/* ========== 2. TYPOGRAPHY (Module 2.5 visual hierarchy) ========== */
+
+h1,
+h2,
+h3 {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+/* Title: 40px on phones, 46px from tablet up */
+/* sentence case (not capitals) so the title reads quickly */
+h1 {
+    font-size: 40px;
+    line-height: 1.15;
+}
+
+/* Subheading: 24px, thin spaced capitals */
+h2 {
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+h3 {
+    font-size: 24px;
+    font-weight: 400;
+}
+
+/* keeps lines at about 40-60 characters so they are easy to read */
+p {
+    max-width: 34rem;
+}
+
+/* small grey label above a section, with a short line before it */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #6B6660;
+    margin-bottom: 20px;
+}
+
+.eyebrow-line {
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background-color: #6B6660;
+}
+
+/* italic mint words inside big text */
+.accent {
+    font-style: italic;
+    color: #3F9A8D;
+}
+
+/* large thin "pull quote" text (not a heading, just big text) */
+.statement {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.3;
+    max-width: 40rem;
+}
+
+/* the second half of a statement is greyed out, like it is fading */
+.statement .fade {
+    color: #ABA59D;
+}
+
+
+/* ========== 3. LAYOUT HELPERS ========== */
+
+/* keeps content at a max width of 1100px in the centre */
+.centralbox {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.section {
+    padding-top: 88px;
+    padding-bottom: 88px;
+}
+
+.section-head {
+    margin-bottom: 48px;
+}
+
+.line-top {
+    border-top: 1px solid #E2DDD6;
+}
+
+
+/* ========== 4. BUTTONS AND LINKS (Module 2.6 call to action) ========== */
+
+/* main CTA: solid cream block, square corners, high contrast */
+.button {
+    display: inline-block;
+    padding: 18px 34px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    color: #FAF8F5;
+    background-color: #1A1A1A;
+    border: 1px solid #1A1A1A;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.button:hover {
+    color: #1A1A1A;
+    background-color: #A8DDD3;
+    border-color: #A8DDD3;
+}
+
+.button:active {
+    background-color: #8CC9BD;
+}
+
+/* second CTA: outline only */
+.button-light {
+    color: #1A1A1A;
+    background-color: transparent;
+    border-color: #1A1A1A;
+}
+
+.button-light:hover {
+    color: #FAF8F5;
+    background-color: #1A1A1A;
+    border-color: #1A1A1A;
+}
+
+/* text link with an arrow and a thin line under it */
+.arrow-link {
+    display: inline-block;
+    padding-bottom: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #1A1A1A;
+    border-bottom: 1px solid #9A948C;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.arrow-link:hover {
+    color: #2F7A70;
+    border-color: #2F7A70;
+}
+
+.link-row {
+    margin-top: 48px;
+}
+
+
+/* ========== 5. NAVBAR (sticky at the top) ========== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #FAF8F5;
+    border-bottom: 1px solid #E2DDD6;
+}
+
+.navbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+/* business name written as text (no logo file yet) */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #1A1A1A;
+}
+
+/* logo image, only used once the owner sends the logo file */
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    margin-right: 12px;
+}
+
+.brand-small {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    margin-right: 10px;
+}
+
+.brand-big {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 300;
+    letter-spacing: 3px;
+}
+
+/* "Menu" button, only shown on phones and tablets */
+.nav-toggle {
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #1A1A1A;
+    background-color: transparent;
+    border: 1px solid #9A948C;
+    cursor: pointer;
+}
+
+/* links are hidden on phones until the menu is opened */
+.nav-links {
+    display: none;
+    flex-basis: 100%;
+    padding-top: 16px;
+    padding-bottom: 8px;
+}
+
+/* script.js adds the class "open" to show the links */
+.nav-links.open {
+    display: block;
+}
+
+.nav-links a {
+    display: block;
+    padding: 14px 0;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #6B6660;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #1A1A1A;
+}
+
+/* the page you are on is highlighted */
+.nav-links a.active {
+    color: #1A1A1A;
+}
+
+.nav-links a.nav-cta {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 18px;
+    color: #1A1A1A;
+    border: 1px solid #1A1A1A;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-links a.nav-cta:hover {
+    color: #FAF8F5;
+    background-color: #1A1A1A;
+}
+
+
+/* ========== 6. HERO (Home page) ========== */
+
+.hero {
+    padding-top: 48px;
+}
+
+/* the hero box is the reference point for the watercolour shapes */
+.hero-top {
+    position: relative;
+}
+
+/* soft mint and blush shapes, like the watercolour in the logo */
+.wash {
+    position: absolute;
+    border-radius: 60% 40% 55% 45%;
+}
+
+.wash-mint {
+    top: 10%;
+    right: 4%;
+    width: 46%;
+    height: 80%;
+    background-color: #DDF1EC;
+}
+
+.wash-blush {
+    bottom: 0;
+    right: 22%;
+    width: 30%;
+    height: 55%;
+    background-color: #F9E6E9;
+}
+
+/* the huge thin "HOUSE OF AA" words. vw = % of the screen width (Module 5.5) */
+.display-word {
+    /* position: relative puts the words on top of the watercolour shapes */
+    position: relative;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 17vw;
+    font-weight: 300;
+    line-height: 0.9;
+    text-transform: uppercase;
+    max-width: none;
+}
+
+.display-right {
+    text-align: right;
+}
+
+.hero-intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 40px;
+    padding-bottom: 56px;
+    border-top: 1px solid #E2DDD6;
+}
+
+.hero-text p {
+    color: #6B6660;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+}
+
+/* full-width photo under the hero text */
+.hero-photo img {
+    width: 100%;
+}
+
+
+/* ========== 7. STATEMENT SECTION (Home and About) ========== */
+
+.statement-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+}
+
+.statement-photo {
+    max-width: 340px;
+}
+
+.statement-text .arrow-link {
+    margin-top: 40px;
+}
+
+/* founder's name written like a signature, in the italic heading font */
+.signature {
+    margin-top: 32px;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-style: italic;
+    font-weight: 400;
+    color: #1A1A1A;
+}
+
+.signature-role {
+    display: block;
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #6B6660;
+}
+
+
+/* ========== 8. SERVICE ROWS (big text list instead of cards) ========== */
+
+.service-rows {
+    border-top: 1px solid #E2DDD6;
+}
+
+.service-row {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 32px 0;
+    text-decoration: none;
+    color: #1A1A1A;
+    border-bottom: 1px solid #E2DDD6;
+    transition: padding-left 0.4s, color 0.4s;
+}
+
+/* on hover the row turns mint and slides right a little */
+.service-row:hover {
+    color: #2F7A70;
+    padding-left: 16px;
+}
+
+.row-number {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #6B6660;
+}
+
+.row-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: 300;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.row-text {
+    grid-column: 2;
+    font-size: 15px;
+    color: #6B6660;
+}
+
+.row-arrow {
+    display: none;
+    font-size: 28px;
+}
+
+
+/* ========== 9. PROJECT PHOTOS (staggered, like a magazine) ========== */
+
+.stagger {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+}
+
+.project-caption {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #6B6660;
+}
+
+.caption-number {
+    color: #2F7A70;
+}
+
+/* thin frame line under each photo that turns mint on hover */
+.project img {
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.4s;
+}
+
+.project:hover img {
+    border-bottom-color: #A8DDD3;
+}
+
+.project:hover .project-caption {
+    color: #1A1A1A;
+}
+
+
+/* ========== 10. HOW WE WORK STEPS ========== */
+
+.steps {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.step {
+    padding: 28px 0;
+    border-top: 1px solid #E2DDD6;
+}
+
+.step-number {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1;
+    color: #2F7A70;
+    margin-bottom: 16px;
+}
+
+.step h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.step p {
+    font-size: 15px;
+    color: #6B6660;
+}
+
+
+/* ========== 11. CTA BAND (end of most pages) ========== */
+
+.cta-band {
+    padding: 120px 20px;
+    text-align: center;
+    background-color: #F8E6E9;
+}
+
+.cta-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: 300;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin: 0 auto 24px auto;
+}
+
+/* margin auto centres the paragraph because p has a max-width */
+.cta-band p {
+    margin: 0 auto 40px auto;
+    color: #6B6660;
+}
+
+
+/* ========== 12. INNER PAGE TITLE ========== */
+
+.page-title {
+    padding-top: 72px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid #E2DDD6;
+}
+
+.page-title-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.page-title-grid p {
+    color: #6B6660;
+    font-size: 18px;
+}
+
+
+/* ========== 13. ABOUT PAGE ========== */
+
+.story-text p {
+    margin-bottom: 20px;
+    color: #3A3733;
+}
+
+/* big first letter on the paragraph right after the label (drop cap).
+   "A + B" = adjacent sibling selector: the p that comes straight after .eyebrow */
+.story-text .eyebrow + p::first-letter {
+    float: left;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 0.8;
+    padding: 8px 12px 0 0;
+    color: #2F7A70;
+}
+
+/* value rows: number, title and text in one line on desktop */
+.value-row {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 8px 16px;
+    padding: 32px 0;
+    border-bottom: 1px solid #E2DDD6;
+}
+
+.value-row p {
+    grid-column: 2;
+    color: #6B6660;
+}
+
+.value-row h3 {
+    font-size: 32px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 16px;
+}
+
+.fact {
+    padding-left: 16px;
+    border-left: 1px solid #E2DDD6;
+    color: #6B6660;
+    font-size: 14px;
+}
+
+.fact-big {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: #1A1A1A;
+    margin-bottom: 6px;
+}
+
+
+/* ========== 14. SERVICES PAGE ========== */
+
+.service-detail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 56px 0;
+    border-bottom: 1px solid #E2DDD6;
+}
+
+.service-detail .row-number {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.service-detail h2 {
+    font-size: 24px;
+}
+
+.detail-text p {
+    color: #3A3733;
+    margin-bottom: 20px;
+}
+
+.detail-list li {
+    padding: 12px 0;
+    border-top: 1px solid #E2DDD6;
+    font-size: 15px;
+    color: #6B6660;
+}
+
+.detail-list li:nth-of-type(1) {
+    border-top: none;
+}
+
+/* comparison table: thin lines, no boxes */
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+/* small padding on phones so the 4 columns fit in 360px */
+.compare-table th,
+.compare-table td {
+    padding: 14px 4px;
+    text-align: center;
+    border-bottom: 1px solid #E2DDD6;
+}
+
+.compare-table thead th {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #2F7A70;
+}
+
+/* the first cell in each row is the row's name */
+.compare-table tbody th,
+.compare-table tfoot th {
+    text-align: left;
+    font-weight: 400;
+    color: #1A1A1A;
+}
+
+.compare-table td {
+    color: #6B6660;
+}
+
+.compare-table tfoot a {
+    color: #2F7A70;
+}
+
+.tick {
+    color: #2F7A70;
+    font-size: 18px;
+}
+
+.no {
+    color: #9A948C;
+}
+
+.help-box {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px 24px;
+    border: 1px solid #E2DDD6;
+}
+
+.help-box p {
+    color: #6B6660;
+    margin-top: 12px;
+}
+
+
+/* ========== 15. PROJECTS PAGE ========== */
+
+.instagram-note {
+    margin-top: 72px;
+    color: #6B6660;
+}
+
+.instagram-note a {
+    color: #2F7A70;
+}
+
+
+/* ========== 16. CONTACT PAGE ========== */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "form"
+        "details";
+    gap: 64px;
+}
+
+.contact-form {
+    grid-area: form;
+}
+
+.contact-form h2 {
+    margin-bottom: 40px;
+}
+
+/* label on top, input below, input stretches to full width */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 32px;
+}
+
+.form-field label,
+.group-label {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #6B6660;
+    margin-bottom: 8px;
+}
+
+.hint {
+    letter-spacing: 1px;
+    text-transform: none;
+    color: #6B6660;
+}
+
+/* inputs are just a line, like writing on paper */
+.text-input {
+    padding: 10px 0;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 300;
+    color: #1A1A1A;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid #9A948C;
+}
+
+/* red line when script.js finds a mistake */
+.text-input.input-error {
+    border-bottom-color: #B3261E;
+}
+
+.error-message {
+    color: #B3261E;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* radio buttons and checkboxes as big, touch-friendly boxes */
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid #D6D0C8;
+}
+
+.choice label {
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #1A1A1A;
+    margin-bottom: 0;
+}
+
+.form-status {
+    margin-top: 20px;
+    font-weight: 400;
+    color: #2F7A70;
+}
+
+.privacy-note {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #6B6660;
+}
+
+.details-card {
+    grid-area: details;
+}
+
+.details-card h2 {
+    margin-bottom: 24px;
+}
+
+.detail {
+    padding: 20px 0;
+    border-top: 1px solid #E2DDD6;
+}
+
+.detail h3 {
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #6B6660;
+    margin-bottom: 6px;
+}
+
+.detail a {
+    text-decoration: none;
+    border-bottom: 1px solid #9A948C;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.detail a:hover {
+    color: #2F7A70;
+    border-color: #2F7A70;
+}
+
+.detail-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+
+/* ========== 16b. AT A GLANCE STRIP (Home) AND NEXT STEPS (Contact) ========== */
+
+/* thin mint strip right under the hero photo */
+.glance {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    background-color: #EAF5F2;
+}
+
+.glance .fact {
+    border-left-color: #C9E3DC;
+    color: #4F4A45;
+}
+
+.next-steps {
+    margin-top: 8px;
+    padding: 24px;
+    background-color: #F8E6E9;
+}
+
+.next-steps h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.next-steps li {
+    display: flex;
+    gap: 14px;
+    padding: 8px 0;
+    color: #3A3733;
+}
+
+.step-number-small {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #2F7A70;
+}
+
+
+/* ========== 17. FOOTER ========== */
+
+.footer {
+    position: relative;
+    padding-top: 72px;
+    padding-bottom: 28px;
+    background-color: #EAF5F2;
+    color: #4F4A45;
+}
+
+/* huge faint "AA" letters behind the footer (decoration only) */
+.footer-mark {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 40vw;
+    font-weight: 300;
+    line-height: 0.8;
+    color: #D3ECE6;
+    max-width: none;
+}
+
+/* position: relative puts the footer text on top of the big letters */
+.footer-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+.footer h2 {
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: #1A1A1A;
+    margin-bottom: 16px;
+}
+
+.footer a {
+    text-decoration: none;
+    color: #4F4A45;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: #2F7A70;
+}
+
+.footer li {
+    padding: 4px 0;
+}
+
+.footer .nav-brand {
+    color: #1A1A1A;
+    margin-bottom: 12px;
+}
+
+.footer-bottom {
+    position: relative;
+    margin-top: 72px;
+    padding-top: 20px;
+    border-top: 1px solid #C9E3DC;
+    font-size: 13px;
+    /* full width line, not limited like other paragraphs */
+    max-width: none;
+}
+
+
+/* ========== 18. MOBILE CALL BAR (sticky CTA, phones only) ========== */
+
+.mobile-cta-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+}
+
+.mobile-cta-bar a {
+    flex: 1;
+    padding: 17px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    color: #FAF8F5;
+}
+
+.mobile-cta-bar .bar-call {
+    background-color: #1A1A1A;
+}
+
+.mobile-cta-bar .bar-whatsapp {
+    color: #1A1A1A;
+    background-color: #A8DDD3;
+}
+
+
+/* ========== 19. TABLET (768px and wider) ========== */
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 46px;
+    }
+
+    .section {
+        padding-top: 140px;
+        padding-bottom: 140px;
+    }
+
+    .display-word {
+        font-size: 13vw;
+    }
+
+    .statement {
+        font-size: 40px;
+    }
+
+    /* service rows: number | big title | text | arrow */
+    .service-row {
+        grid-template-columns: 64px 1.3fr 1fr 40px;
+        padding: 40px 0;
+    }
+
+    .row-title {
+        font-size: 64px;
+    }
+
+    .row-text {
+        grid-column: auto;
+    }
+
+    .row-arrow {
+        display: block;
+        text-align: right;
+    }
+
+    /* two columns, the right column starts lower, the left photos are narrower */
+    .stagger {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 48px;
+        row-gap: 96px;
+    }
+
+    .stagger .project:nth-of-type(even) {
+        margin-top: 160px;
+    }
+
+    .stagger .project:nth-of-type(odd) {
+        margin-right: 15%;
+    }
+
+    .steps {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    /* on bigger screens the steps are split by vertical lines */
+    .step {
+        padding: 0 20px;
+        border-top: none;
+        border-left: 1px solid #E2DDD6;
+    }
+
+    .cta-title {
+        font-size: 72px;
+    }
+
+    .page-title-grid {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: end;
+    }
+
+    .value-row {
+        grid-template-columns: 64px 1fr 1fr;
+        align-items: center;
+    }
+
+    .value-row p {
+        grid-column: auto;
+    }
+
+    .facts {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .service-detail {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+
+    .compare-table {
+        font-size: 16px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+        padding: 20px 14px;
+    }
+
+    .compare-table thead th {
+        letter-spacing: 2px;
+    }
+
+    .help-box {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 48px;
+    }
+}
+
+
+/* ========== 20. DESKTOP (1024px and wider) ========== */
+
+@media (min-width: 1024px) {
+    body {
+        padding-bottom: 0;
+    }
+
+    /* hide the Menu button and the mobile bar, show the links in a row */
+    .nav-toggle,
+    .mobile-cta-bar {
+        display: none;
+    }
+
+    .nav-links {
+        display: block;
+        flex-basis: auto;
+        padding: 0;
+    }
+
+    .nav-list {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+    }
+
+    .nav-links a {
+        padding: 6px 0;
+        font-size: 12px;
+    }
+
+    .nav-links a.active {
+        border-bottom-color: #2F7A70;
+    }
+
+    .nav-links a.nav-cta {
+        margin-top: 0;
+    }
+
+    .display-word {
+        font-size: 11vw;
+    }
+
+    /* Z-pattern: title on the left, text and buttons on the right */
+    .hero-intro {
+        grid-template-columns: 1.3fr 1fr;
+        gap: 64px;
+        align-items: end;
+    }
+
+    .statement-grid {
+        grid-template-columns: 1fr 1.6fr;
+        gap: 80px;
+        align-items: start;
+    }
+
+    .statement-photo {
+        margin-top: 160px;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1.4fr 1fr;
+        grid-template-areas: "form details";
+        gap: 96px;
+    }
+}
+
+/* very wide screens: stop the big words from growing past the 1100px box */
+@media (min-width: 1200px) {
+    .display-word {
+        font-size: 130px;
+    }
+
+    .footer-mark {
+        font-size: 360px;
+    }
+}
